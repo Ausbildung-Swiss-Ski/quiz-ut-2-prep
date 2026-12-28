@@ -1,0 +1,68 @@
+/* Farben und Schrift gemäss Brandportal Swiss-Ski. Cera Pro ist lizenziert und wird nicht mitgeliefert. */
+:root {
+  --rot: #E2001A; --mittelrot: #C00418; --dunkelrot: #8B0E13;
+  --eisblau: #32E2E8; --grau: #3E3E3E; --weiss: #FFFFFF;
+  --linie: #D4D4D4; --flaeche: #F6F6F6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--weiss); color: var(--grau); font: 400 17px/1.5 "Cera Pro", "Cera PRO", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { max-width: 760px; margin: 0 auto; padding: 20px 20px 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+#logo { width: 132px; height: auto; display: block; }
+nav { display: flex; gap: 4px; }
+nav button { min-width: 44px; min-height: 44px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--grau); font: inherit; cursor: pointer; }
+nav button[aria-pressed=true] { border-color: var(--rot); font-weight: 700; }
+main { max-width: 760px; margin: 0 auto; padding: 16px 20px 56px; outline: none; }
+h1 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.15; margin: 12px 0 4px; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 1.3rem; line-height: 1.35; margin: 20px 0 6px; font-weight: 700; }
+.modul { margin: 0 0 20px; color: var(--rot); font-weight: 700; }
+.modulzeile { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 6px 0 20px; }
+.modulzeile .modul { margin: 0; }
+.schalter { display: inline-flex; padding: 3px; border: 1px solid #767676; border-radius: 999px; }
+.schalter label { position: relative; cursor: pointer; }
+.schalter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.schalter span { display: block; padding: 7px 18px; border-radius: 999px; transition: background .15s; }
+.schalter input:checked + span { background: var(--rot); color: var(--weiss); font-weight: 700; }
+.schalter input:focus-visible + span { outline: 3px solid var(--dunkelrot); outline-offset: 2px; }
+.knopf:disabled { opacity: .45; cursor: not-allowed; }
+ul.regeln { padding-left: 20px; margin: 0 0 24px; }
+.felder { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label.feld { font-weight: 700; }
+input[type=text] { display: block; width: 100%; margin-top: 4px; padding: 12px; font: inherit; color: inherit; border: 1px solid #767676; border-radius: 4px; background: var(--weiss); }
+.klein { font-size: .9rem; }
+.knopf { display: inline-block; min-height: 48px; padding: 11px 24px; border: 2px solid var(--rot); border-radius: 4px; background: var(--rot); color: var(--weiss); font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.knopf:hover { background: var(--mittelrot); border-color: var(--mittelrot); }
+.knopf.zweit { background: var(--weiss); color: var(--mittelrot); }
+.knopf.zweit:hover { background: var(--flaeche); }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.knoepfe.frage { justify-content: space-between; }
+:focus-visible { outline: 3px solid var(--dunkelrot); outline-offset: 2px; }
+main:focus-visible { outline: none; }
+.fehler { color: var(--mittelrot); font-weight: 700; min-height: 1.5em; margin: 12px 0 0; }
+.stand { display: flex; justify-content: space-between; gap: 12px; font-size: .95rem; }
+progress { appearance: none; width: 100%; height: 6px; border: 0; background: #E6E6E6; display: block; margin-top: 8px; }
+progress::-webkit-progress-bar { background: #E6E6E6; }
+progress::-webkit-progress-value { background: var(--rot); }
+progress::-moz-progress-bar { background: var(--rot); }
+main form { margin-top: 20px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; font-size: 1.3rem; line-height: 1.35; font-weight: 700; margin: 0 0 6px; }
+.bild { display: block; max-width: 100%; max-height: 340px; margin: 14px 0; border: 1px solid var(--linie); }
+.antwort { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; margin-top: 10px; border: 1px solid #8A8A8A; border-radius: 4px; cursor: pointer; }
+.antwort:has(input:checked) { border-color: var(--rot); box-shadow: inset 0 0 0 1px var(--rot); background: #FDF2F3; }
+.antwort input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--rot); flex: none; }
+.urteil { display: inline-block; padding: 6px 14px; font-weight: 700; background: var(--eisblau); color: var(--grau); }
+.urteil.nein { background: var(--grau); color: var(--weiss); }
+.zertifikat { display: block; width: 100%; max-width: 420px; height: auto; border: 1px solid var(--linie); margin: 20px 0; }
+.themen { padding: 0; list-style: none; }
+.themen li { padding: 14px 0; border-top: 1px solid var(--linie); }
+.themen li:last-child { border-bottom: 1px solid var(--linie); }
+a { color: var(--mittelrot); }
+.modul.zeile { margin: 6px 0 20px; }
+.kurs { padding: 10px 14px; background: var(--flaeche); border-left: 4px solid var(--rot); }
+input[type=password], input[type=datetime-local], select { display: block; width: 100%; margin-top: 4px; padding: 12px; font: inherit; color: inherit; border: 1px solid #767676; border-radius: 4px; background: var(--weiss); }
+.qr svg { width: 260px; height: 260px; display: block; margin: 20px 0; border: 1px solid var(--linie); }
+.link { overflow-wrap: anywhere; font-size: .85rem; }
+@media (max-width: 520px) {
+  .felder { grid-template-columns: 1fr; }
+  .knoepfe:not(.frage) .knopf { width: 100%; text-align: center; }
+}
